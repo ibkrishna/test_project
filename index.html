@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10000 Ideas — From First Spark to Funded Company</title>
+<meta name="description" content="The end-to-end business ecosystem: discover ideas, plan your business, connect with manufacturers, and get funded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --obsidian: #0A0D13;
+  --navy: #10151F;
+  --navy-2: #161D2B;
+  --line: rgba(232,163,61,0.14);
+  --gold: #E8A33D;
+  --gold-bright: #FFC469;
+  --ember: #FF6A3D;
+  --paper: #F3EFE6;
+  --paper-dim: #C9C4B7;
+  --muted: #7C8496;
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'DM Serif Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+body{
+  background:var(--obsidian);
+  color:var(--paper);
+  font-family:var(--sans);
+  line-height:1.5;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* subtle noise texture */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+::selection{ background:var(--gold); color:var(--obsidian); }
+
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+img{ max-width:100%; display:block; }
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:0.72rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:0.6em;
+}
+.eyebrow::before{
+  content:"";
+  width:22px; height:1px;
+  background:var(--gold);
+  display:inline-block;
+}
+
+h1,h2,h3{ font-family:var(--serif); font-weight:400; letter-spacing:-0.01em; }
+
+.container{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+@media (max-width:640px){ .container{ padding:0 20px; } }
+
+section{ position:relative; z-index:2; }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+.reveal-stagger > * { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal-stagger.is-visible > *{ opacity:1; transform:translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(1){ transition-delay:0s; }
+.reveal-stagger.is-visible > *:nth-child(2){ transition-delay:0.08s; }
+.reveal-stagger.is-visible > *:nth-child(3){ transition-delay:0.16s; }
+.reveal-stagger.is-visible > *:nth-child(4){ transition-delay:0.24s; }
+.reveal-stagger.is-visible > *:nth-child(5){ transition-delay:0.32s; }
+.reveal-stagger.is-visible > *:nth-child(6){ transition-delay:0.4s; }
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 40px;
+  background:rgba(10,13,19,0.7);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s ease, background 0.3s ease;
+}
+.nav.scrolled{ border-bottom-color:var(--line); background:rgba(10,13,19,0.92); }
+.nav-logo{ font-family:var(--serif); font-size:1.3rem; color:var(--paper); display:flex; align-items:baseline; gap:6px; }
+.nav-logo span{ color:var(--gold); }
+.nav-links{ display:flex; gap:34px; font-size:0.88rem; }
+.nav-links a{
+  position:relative; padding:4px 0; color:var(--paper-dim);
+  transition:color 0.25s ease;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--gold); transition:width 0.25s ease;
+}
+.nav-links a:hover, .nav-links a.active{ color:var(--paper); }
+.nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+.nav-cta{
+  font-size:0.82rem; font-family:var(--mono); letter-spacing:0.04em;
+  padding:9px 20px; border:1px solid var(--gold); border-radius:2px;
+  color:var(--gold); transition:all 0.25s ease;
+}
+.nav-cta:hover{ background:var(--gold); color:var(--obsidian); }
+.nav-burger{ display:none; }
+
+@media (max-width:900px){
+  .nav-links{ display:none; }
+  .nav{ padding:18px 20px; }
+  .nav-burger{ display:block; font-family:var(--mono); font-size:0.8rem; color:var(--paper); border:1px solid var(--line); padding:8px 12px; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative;
+  padding:160px 40px 100px;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(232,163,61,0.10), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 75%, rgba(255,106,61,0.08), transparent 60%),
+    var(--obsidian);
+}
+.hero-grid{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(232,163,61,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,163,61,0.05) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 90%);
+  z-index:0;
+}
+.orb{ position:absolute; border-radius:50%; filter:blur(70px); z-index:0; opacity:0.5; }
+.orb-1{ width:420px; height:420px; background:var(--gold); top:6%; left:-8%; }
+.orb-2{ width:340px; height:340px; background:var(--ember); bottom:0%; right:-6%; }
+
+.hero-inner{ position:relative; z-index:2; max-width:1240px; margin:0 auto; width:100%; }
+.hero-tags{ position:relative; height:0; }
+.floating-tag{
+  position:absolute;
+  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em;
+  padding:7px 14px; border:1px solid var(--line); border-radius:20px;
+  color:var(--gold-bright); background:rgba(16,21,31,0.6); backdrop-filter:blur(6px);
+  white-space:nowrap; opacity:0; animation:tagFloat 12s ease-in-out infinite;
+}
+.floating-tag:nth-child(1){ top:-90px; left:-2%; animation-delay:0s; }
+.floating-tag:nth-child(2){ top:-30px; right:2%; animation-delay:2s; }
+.floating-tag:nth-child(3){ top:60px; left:2%; animation-delay:4s; }
+.floating-tag:nth-child(4){ top:130px; right:8%; animation-delay:6s; }
+.floating-tag:nth-child(5){ top:210px; left:8%; animation-delay:8s; }
+.floating-tag:nth-child(6){ top:270px; right:0%; animation-delay:10s; }
+@keyframes tagFloat{
+  0%{ opacity:0; transform:translateY(10px); }
+  8%{ opacity:1; transform:translateY(0); }
+  45%{ opacity:1; transform:translateY(-6px); }
+  55%{ opacity:0; transform:translateY(-14px); }
+  100%{ opacity:0; }
+}
+@media (max-width:900px){ .floating-tag{ display:none; } }
+
+.hero h1{
+  font-size:clamp(2.6rem, 7vw, 6.4rem);
+  line-height:0.98;
+  color:var(--paper);
+  max-width:14ch;
+}
+.hero h1 em{ font-style:italic; color:var(--gold); }
+.hero-counter{
+  font-family:var(--mono); font-size:clamp(2.6rem,7vw,6.4rem); color:var(--gold);
+  font-style:normal; display:inline-block; min-width:5ch;
+}
+.hero-sub{
+  margin-top:28px; max-width:46ch; font-size:1.15rem; color:var(--paper-dim); font-weight:400;
+}
+.hero-ctas{ margin-top:44px; display:flex; gap:18px; flex-wrap:wrap; }
+.btn{
+  font-family:var(--mono); font-size:0.85rem; letter-spacing:0.03em;
+  padding:16px 30px; border-radius:2px; display:inline-flex; align-items:center; gap:10px;
+  transition:all 0.3s ease;
+}
+.btn-primary{ background:var(--gold); color:var(--obsidian); }
+.btn-primary:hover{ background:var(--gold-bright); transform:translateY(-2px); box-shadow:0 8px 30px rgba(232,163,61,0.3); }
+.btn-ghost{ border:1px solid var(--paper-dim); color:var(--paper); }
+.btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+.hero-scroll-cue{
+  position:absolute; bottom:36px; left:40px; font-family:var(--mono); font-size:0.7rem;
+  color:var(--muted); letter-spacing:0.15em; display:flex; align-items:center; gap:10px;
+}
+.hero-scroll-cue .line{ width:1px; height:34px; background:var(--muted); position:relative; overflow:hidden; }
+.hero-scroll-cue .line::after{ content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--gold); animation:scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+
+/* ============ STATS ============ */
+.stats{ padding:110px 0 0; }
+.stats-grid{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line);
+}
+.stat-cell{ background:var(--obsidian); padding:38px 24px; text-align:center; }
+.stat-num{ font-family:var(--mono); font-size:clamp(1.8rem,3.4vw,2.6rem); color:var(--gold); }
+.stat-label{ margin-top:8px; font-size:0.82rem; color:var(--muted); letter-spacing:0.03em; }
+@media (max-width:900px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } .stat-cell:nth-child(5){ grid-column:span 2; } }
+
+.ticker-wrap{ overflow:hidden; border-bottom:1px solid var(--line); margin-top:0; padding:20px 0; }
+.ticker{ display:flex; gap:50px; white-space:nowrap; animation:ticker 32s linear infinite; width:max-content; }
+.ticker span{ font-family:var(--mono); font-size:0.78rem; color:var(--muted); letter-spacing:0.05em; }
+.ticker span::before{ content:"◆ "; color:var(--gold); }
+@keyframes ticker{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ============ HOW IT WORKS ============ */
+.how{ padding:150px 0 130px; position:relative; }
+.section-head{ max-width:640px; margin-bottom:70px; }
+.section-head h2{ font-size:clamp(2rem,4.4vw,3.2rem); margin-top:16px; color:var(--paper); }
+.section-head p{ margin-top:18px; color:var(--paper-dim); font-size:1.05rem; max-width:52ch; }
+
+.how-flow{ position:relative; }
+.how-svg{ position:absolute; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+.how-svg path{ stroke:var(--gold); stroke-width:1.5; fill:none; opacity:0.35; stroke-dasharray:6 8; }
+.how-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; position:relative; z-index:1; }
+.how-steps:nth-child(odd) .how-step:nth-child(2){ transform:translateY(46px); }
+.how-step{ background:var(--navy); border:1px solid var(--line); padding:40px 30px; border-radius:4px; transition:border-color 0.3s, transform 0.3s; }
+.how-step:hover{ border-color:var(--gold); }
+.how-step .num{ font-family:var(--mono); color:var(--gold); font-size:0.85rem; letter-spacing:0.1em; }
+.how-step h3{ margin-top:20px; font-size:1.6rem; color:var(--paper); }
+.how-step p{ margin-top:14px; color:var(--paper-dim); font-size:0.95rem; }
+.how-step .icon{ width:44px; height:44px; margin-bottom:18px; color:var(--gold); }
+@media (max-width:900px){ .how-steps{ grid-template-columns:1fr; } .how-steps .how-step{ transform:none !important; } }
+
+/* ============ IDEA EXPLORER ============ */
+.explorer{ padding:130px 0; background:var(--navy); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.filters{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:50px; }
+.filter-select{
+  font-family:var(--mono); font-size:0.82rem; background:var(--navy-2); color:var(--paper);
+  border:1px solid var(--line); padding:12px 16px; border-radius:2px; min-width:180px;
+  appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23E8A33D'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 16px center;
+  transition:border-color 0.25s;
+}
+.filter-select:focus{ outline:none; border-color:var(--gold); }
+.filter-count{ margin-left:auto; align-self:center; font-family:var(--mono); font-size:0.8rem; color:var(--muted); }
+
+.idea-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+.idea-card{
+  background:var(--obsidian); border:1px solid var(--line); border-radius:4px; padding:28px;
+  display:flex; flex-direction:column; gap:14px; transition:border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s ease, opacity 0.5s ease;
+  opacity:1; transform:scale(1);
+}
+.idea-card.hide{ display:none; }
+.idea-card.entering{ opacity:0; transform:scale(0.94) translateY(10px); }
+.idea-card:hover{ border-color:var(--gold); box-shadow:0 0 32px rgba(232,163,61,0.12); }
+.idea-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.idea-tag{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); border:1px solid var(--line); padding:4px 9px; border-radius:20px; }
+.difficulty{ font-family:var(--mono); font-size:0.68rem; padding:4px 9px; border-radius:20px; letter-spacing:0.04em; }
+.difficulty.easy{ color:#8FD19E; border:1px solid rgba(143,209,158,0.3); }
+.difficulty.medium{ color:var(--gold); border:1px solid var(--line); }
+.difficulty.hard{ color:#F27E7E; border:1px solid rgba(242,126,126,0.3); }
+.idea-card h3{ font-size:1.35rem; color:var(--paper); font-family:var(--serif); line-height:1.15; }
+.idea-card .desc{ color:var(--paper-dim); font-size:0.9rem; flex-grow:1; }
+.idea-invest{ font-family:var(--mono); font-size:0.85rem; color:var(--gold-bright); }
+.idea-explore{ font-family:var(--mono); font-size:0.82rem; color:var(--paper); display:inline-flex; align-items:center; gap:6px; align-self:flex-start; transition:gap 0.25s, color 0.25s; }
+.idea-explore:hover{ color:var(--gold); gap:10px; }
+.no-results{ text-align:center; color:var(--muted); padding:60px 0; font-family:var(--mono); grid-column:1/-1; }
+
+/* ============ JOURNEY ============ */
+.journey{ padding:140px 0; overflow:visible; }
+.journey-track{ display:flex; overflow-x:auto; gap:20px; padding:20px 0 30px; scroll-snap-type:x proximity; }
+.journey-track::-webkit-scrollbar{ height:6px; }
+.journey-track::-webkit-scrollbar-thumb{ background:var(--line); border-radius:3px; }
+.journey-stage{
+  flex:0 0 220px; scroll-snap-align:start;
+  background:linear-gradient(160deg, var(--navy), var(--navy-2));
+  border:1px solid var(--line); border-radius:4px; padding:26px 22px; position:relative;
+  transition:transform 0.35s ease, border-color 0.35s ease, min-height 0.35s ease;
+  cursor:pointer;
+}
+.journey-stage:not(:last-child)::after{
+  content:"→"; position:absolute; right:-24px; top:50%; transform:translateY(-50%);
+  color:var(--gold); opacity:0.5; font-family:var(--mono);
+}
+.journey-stage:hover{ border-color:var(--gold); transform:translateY(-6px); }
+.journey-stage .icon{ font-size:1.6rem; }
+.journey-stage h4{ margin-top:14px; font-family:var(--serif); font-size:1.15rem; color:var(--paper); }
+.journey-stage .stage-detail{
+  max-height:0; overflow:hidden; opacity:0; transition:max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+  font-size:0.82rem; color:var(--paper-dim); margin-top:0;
+}
+.journey-stage:hover .stage-detail, .journey-stage.open .stage-detail{ max-height:120px; opacity:1; margin-top:12px; }
+@media (max-width:900px){ .journey-stage:not(:last-child)::after{ display:none; } }
+
+/* ============ MANUFACTURING ============ */
+.mfg{
+  padding:140px 0; position:relative;
+  background:
+    linear-gradient(rgba(10,13,19,0.92), rgba(10,13,19,0.96)),
+    repeating-linear-gradient(135deg, #14181f 0px, #14181f 2px, #10131a 2px, #10131a 4px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.mfg-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.mfg-card{ background:rgba(16,21,31,0.7); border:1px solid var(--line); padding:32px; border-radius:4px; transition:border-color 0.3s, transform 0.3s; }
+.mfg-card:hover{ border-color:var(--gold); transform:translateY(-4px); }
+.mfg-card .icon{ font-size:1.8rem; }
+.mfg-card h3{ margin-top:18px; font-size:1.25rem; color:var(--paper); font-family:var(--serif); }
+.mfg-card p{ margin-top:10px; color:var(--paper-dim); font-size:0.9rem; }
+.mfg-card .link{ margin-top:18px; display:inline-block; font-family:var(--mono); font-size:0.8rem; color:var(--gold); }
+@media (max-width:900px){ .mfg-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .mfg-grid{ grid-template-columns:1fr; } }
+
+/* ============ FUNDING ============ */
+.funding{ padding:140px 0; }
+.fund-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-bottom:80px; }
+.fund-col{ border-top:2px solid var(--gold); padding-top:24px; }
+.fund-col h3{ font-size:1.3rem; color:var(--paper); font-family:var(--serif); }
+.fund-col ul{ margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+.fund-col li{ font-size:0.92rem; color:var(--paper-dim); padding-left:16px; position:relative; }
+.fund-col li::before{ content:"—"; position:absolute; left:0; color:var(--gold); }
+@media (max-width:900px){ .fund-cols{ grid-template-columns:1fr; } }
+
+.calculator{
+  background:var(--navy); border:1px solid var(--line); border-radius:6px; padding:44px;
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+}
+.calc-form label{ display:block; font-family:var(--mono); font-size:0.75rem; color:var(--muted); letter-spacing:0.05em; margin-bottom:8px; text-transform:uppercase; }
+.calc-form select{
+  width:100%; margin-bottom:24px; background:var(--navy-2); border:1px solid var(--line); color:var(--paper);
+  padding:14px 16px; border-radius:2px; font-family:var(--sans); font-size:0.95rem;
+  appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23E8A33D'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 16px center;
+}
+.calc-result{ background:var(--obsidian); border:1px solid var(--line); border-radius:4px; padding:30px; min-height:220px; }
+.calc-result .eyebrow{ margin-bottom:16px; }
+.calc-result h4{ font-family:var(--serif); font-size:1.3rem; color:var(--gold-bright); margin-bottom:10px; }
+.calc-route{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
+.calc-route:last-child{ border-bottom:none; }
+.calc-route span:last-child{ color:var(--paper-dim); font-family:var(--mono); font-size:0.82rem; }
+@media (max-width:900px){ .calculator{ grid-template-columns:1fr; } }
+
+/* ============ FEATURED ============ */
+.featured{
+  padding:0; position:relative; overflow:hidden;
+  background:linear-gradient(120deg, var(--navy-2) 0%, var(--obsidian) 60%);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.featured-inner{ display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; min-height:640px; }
+.featured-copy{ padding:100px 60px; }
+.featured-copy h2{ font-size:clamp(2rem,4vw,3rem); color:var(--paper); margin-top:16px; max-width:16ch; }
+.featured-copy .lede{ margin-top:20px; color:var(--paper-dim); font-size:1.05rem; max-width:48ch; }
+.featured-meta{ margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:22px 30px; }
+.fm-item .fm-label{ font-family:var(--mono); font-size:0.7rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; }
+.fm-item .fm-value{ margin-top:6px; font-size:1rem; color:var(--paper); }
+.risk-meter{ margin-top:34px; max-width:320px; }
+.risk-meter .fm-label{ font-family:var(--mono); font-size:0.7rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.risk-bar{ height:6px; background:var(--navy-2); border-radius:3px; overflow:hidden; border:1px solid var(--line); }
+.risk-fill{ height:100%; width:0%; background:linear-gradient(90deg, #8FD19E, var(--gold)); border-radius:3px; transition:width 1.4s cubic-bezier(0.2,0.8,0.2,1); }
+.featured-visual{
+  height:100%; min-height:640px; position:relative;
+  background:linear-gradient(160deg, rgba(232,163,61,0.14), transparent 60%), var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  clip-path:polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.featured-visual svg{ width:70%; max-width:340px; }
+@media (max-width:900px){
+  .featured-inner{ grid-template-columns:1fr; }
+  .featured-copy{ padding:80px 24px 50px; }
+  .featured-visual{ min-height:320px; clip-path:none; }
+  .featured-meta{ grid-template-columns:1fr 1fr; }
+}
+
+/* ============ VERTICALS ============ */
+.verticals{ padding:140px 0; }
+.vert-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.vert-tile{
+  background:var(--navy); border:1px solid var(--line); border-radius:4px; padding:28px 22px;
+  position:relative; overflow:hidden; min-height:150px; display:flex; flex-direction:column; justify-content:space-between;
+  transition:border-color 0.3s, transform 0.3s;
+}
+.vert-tile:nth-child(3n+1){ min-height:180px; }
+.vert-tile:hover{ border-color:var(--gold); transform:translateY(-4px); }
+.vert-tile .emoji{ font-size:1.7rem; }
+.vert-tile h4{ font-family:var(--serif); font-size:1.1rem; color:var(--paper); margin-top:auto; }
+.vert-hover{
+  position:absolute; inset:0; background:rgba(10,13,19,0.95); display:flex; flex-direction:column;
+  justify-content:center; padding:22px; opacity:0; transition:opacity 0.3s ease; gap:6px;
+}
+.vert-tile:hover .vert-hover{ opacity:1; }
+.vert-hover .vh-num{ font-family:var(--mono); color:var(--gold); font-size:1.3rem; }
+.vert-hover .vh-label{ font-family:var(--mono); font-size:0.72rem; color:var(--muted); }
+.vert-hover .trending{ margin-top:8px; font-family:var(--mono); font-size:0.68rem; color:var(--ember); }
+@media (max-width:900px){ .vert-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .vert-grid{ grid-template-columns:1fr; } }
+
+/* ============ TESTIMONIALS ============ */
+.stories{ padding:140px 0; background:var(--navy); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stories-slider{ position:relative; max-width:760px; margin:0 auto; overflow:hidden; }
+.story-track{ display:flex; transition:transform 0.6s cubic-bezier(0.2,0.8,0.2,1); }
+.story-card{ flex:0 0 100%; padding:20px; text-align:center; }
+.story-avatar{ width:64px; height:64px; border-radius:50%; margin:0 auto 20px; background:linear-gradient(140deg,var(--gold),var(--ember)); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.4rem; color:var(--obsidian); }
+.story-quote{ font-family:var(--serif); font-size:1.4rem; line-height:1.4; color:var(--paper); font-style:italic; }
+.story-name{ margin-top:22px; font-family:var(--mono); font-size:0.85rem; color:var(--gold); }
+.story-role{ font-size:0.85rem; color:var(--muted); margin-top:4px; }
+.story-dots{ display:flex; justify-content:center; gap:10px; margin-top:34px; }
+.story-dot{ width:8px; height:8px; border-radius:50%; background:var(--line); transition:background 0.3s; }
+.story-dot.active{ background:var(--gold); }
+
+/* ============ NEWSLETTER ============ */
+.newsletter{
+  padding:110px 0; text-align:center;
+  background:linear-gradient(120deg, #E8A33D, #FF8A3D);
+  clip-path:polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  margin:-1px 0;
+}
+.newsletter h2{ font-size:clamp(1.9rem,4vw,3rem); color:var(--obsidian); }
+.newsletter p{ margin-top:14px; color:rgba(10,13,19,0.75); font-size:1rem; }
+.news-form{ margin-top:34px; display:flex; justify-content:center; gap:0; max-width:460px; margin-left:auto; margin-right:auto; }
+.news-form input{
+  flex-grow:1; padding:16px 20px; border:1px solid var(--obsidian); border-right:none; background:rgba(10,13,19,0.06);
+  font-family:var(--sans); font-size:0.95rem; color:var(--obsidian); border-radius:2px 0 0 2px;
+}
+.news-form input::placeholder{ color:rgba(10,13,19,0.5); }
+.news-form input:focus{ outline:none; background:rgba(10,13,19,0.12); }
+.news-form button{
+  font-family:var(--mono); font-size:0.85rem; padding:16px 26px; background:var(--obsidian); color:var(--gold);
+  border-radius:0 2px 2px 0; white-space:nowrap; transition:background 0.25s;
+}
+.news-form button:hover{ background:#1a1f2b; }
+.news-success{ display:none; margin-top:20px; font-family:var(--mono); color:var(--obsidian); font-size:0.9rem; }
+.news-success.show{ display:block; }
+.news-sub{ margin-top:18px; font-size:0.82rem; color:rgba(10,13,19,0.6); }
+@media (max-width:560px){ .news-form{ flex-direction:column; } .news-form input{ border-right:1px solid var(--obsidian); border-radius:2px 2px 0 0; } .news-form button{ border-radius:0 0 2px 2px; } }
+
+/* ============ FOOTER ============ */
+footer{ padding:90px 0 40px; }
+.footer-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:50px; border-bottom:1px solid var(--line); }
+.footer-brand .nav-logo{ margin-bottom:14px; }
+.footer-brand p{ color:var(--muted); font-size:0.9rem; max-width:32ch; }
+.footer-links{ display:flex; gap:14px; flex-wrap:wrap; }
+.footer-links a{ font-size:0.9rem; color:var(--paper-dim); transition:color 0.25s; }
+.footer-links a:hover{ color:var(--gold); }
+.footer-social{ display:flex; gap:16px; }
+.footer-social a{ width:38px; height:38px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:border-color 0.25s, color 0.25s; color:var(--paper-dim); }
+.footer-social a:hover{ border-color:var(--gold); color:var(--gold); }
+.footer-bottom{ margin-top:36px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--mono); font-size:0.78rem; color:var(--muted); }
+
+/* ============ FAB / ROULETTE ============ */
+.fab{
+  position:fixed; bottom:28px; right:28px; z-index:200;
+  width:64px; height:64px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 60%, var(--ember) 130%);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 26px rgba(232,163,61,0.4);
+  animation:fabPulse 3.4s ease-in-out infinite;
+  transition:transform 0.3s ease;
+}
+.fab:hover{ transform:scale(1.08) rotate(8deg); }
+.fab svg{ width:28px; height:28px; }
+@keyframes fabPulse{ 0%,100%{ box-shadow:0 8px 26px rgba(232,163,61,0.4); } 50%{ box-shadow:0 8px 40px rgba(232,163,61,0.65); } }
+.fab-label{
+  position:fixed; bottom:44px; right:100px; z-index:200;
+  font-family:var(--mono); font-size:0.72rem; color:var(--paper); background:var(--navy);
+  border:1px solid var(--line); padding:8px 14px; border-radius:20px; opacity:0; pointer-events:none;
+  transition:opacity 0.3s ease;
+}
+.fab:hover + .fab-label{ opacity:1; }
+@media (max-width:640px){ .fab{ width:56px; height:56px; bottom:20px; right:20px; } .fab-label{ display:none; } }
+
+.modal-overlay{
+  position:fixed; inset:0; z-index:300; background:rgba(6,8,12,0.78); backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  opacity:0; pointer-events:none; transition:opacity 0.3s ease;
+}
+.modal-overlay.open{ opacity:1; pointer-events:auto; }
+.modal{
+  background:linear-gradient(160deg, var(--navy-2), var(--navy)); border:1px solid var(--line); border-radius:8px;
+  max-width:460px; width:100%; padding:40px; position:relative;
+  transform:scale(0.85) rotate(-4deg); transition:transform 0.45s cubic-bezier(0.2,0.9,0.3,1.2);
+}
+.modal-overlay.open .modal{ transform:scale(1) rotate(0deg); }
+.modal-close{ position:absolute; top:18px; right:20px; font-family:var(--mono); color:var(--muted); font-size:1.1rem; transition:color 0.2s; }
+.modal-close:hover{ color:var(--gold); }
+.modal .eyebrow{ margin-bottom:16px; }
+.modal h3{ font-size:1.7rem; color:var(--paper); margin-bottom:16px; }
+.modal-row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
+.modal-row span:first-child{ color:var(--muted); font-family:var(--mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }
+.modal-row span:last-child{ color:var(--paper); }
+.modal .pitch{ margin:18px 0; color:var(--paper-dim); font-size:0.95rem; font-style:italic; }
+.modal .btn{ margin-top:20px; width:100%; justify-content:center; }
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible{
+  outline:2px solid var(--gold); outline-offset:2px;
+}
+</style>
+</head>
+<body>
+
+<div class="hero-grid" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">10000<span>Ideas</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#explorer">Explore</a>
+    <a href="#journey">Journey</a>
+    <a href="#mfg">Manufacturing</a>
+    <a href="#funding">Funding</a>
+    <a href="#verticals">Industries</a>
+    <a href="#stories">Stories</a>
+  </div>
+  <a href="#newsletter" class="nav-cta">Join Free</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-tags" aria-hidden="true">
+      <span class="floating-tag">Manufacturing</span>
+      <span class="floating-tag">Funding</span>
+      <span class="floating-tag">Market Research</span>
+      <span class="floating-tag">Legal Setup</span>
+      <span class="floating-tag">Product Design</span>
+      <span class="floating-tag">Growth Hacking</span>
+    </div>
+    <span class="eyebrow">The End-to-End Business Ecosystem</span>
+    <h1><span class="hero-counter" id="heroCounter">0</span> Ideas.<br>One Destination.</h1>
+    <p class="hero-sub">From first spark to funded company — everything you need to build something real.</p>
+    <div class="hero-ctas">
+      <a href="#explorer" class="btn btn-primary">Explore Ideas →</a>
+      <a href="#journey" class="btn btn-ghost">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-scroll-cue"><span class="line"></span>SCROLL</div>
+</header>
+
+<!-- STATS -->
+<section class="stats reveal" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-cell"><div class="stat-num" data-target="10000" data-suffix="+">0</div><div class="stat-label">Ideas Curated</div></div>
+      <div class="stat-cell"><div class="stat-num" data-target="50" data-suffix="+">0</div><div class="stat-label">Industries</div></div>
+      <div class="stat-cell"><div class="stat-num" data-target="200" data-suffix="+">0</div><div class="stat-label">Funding Sources</div></div>
+      <div class="stat-cell"><div class="stat-num" data-target="30" data-suffix="+">0</div><div class="stat-label">Manufacturing Partners</div></div>
+      <div class="stat-cell"><div class="stat-num" data-target="15000" data-suffix="">0</div><div class="stat-label">Founders Helped</div></div>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerRow"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Method</span>
+      <h2>Three moves. One outcome.</h2>
+      <p>No detours — every founder who's built something real followed this same shape.</p>
+    </div>
+    <div class="how-steps reveal-stagger">
+      <div class="how-step">
+        <div class="num">01 / DISCOVER</div>
+        <h3>Discover</h3>
+        <p>Browse 10,000 curated business ideas across 50+ industries, filtered by budget, difficulty, and market.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">02 / PLAN</div>
+        <h3>Plan</h3>
+        <p>Get AI-powered business plans, market analysis, and financial projections tailored to your idea.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">03 / BUILD</div>
+        <h3>Build</h3>
+        <p>Connect with manufacturers, investors, legal partners, and mentors who've done it before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEA EXPLORER -->
+<section class="explorer" id="explorer">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Idea Explorer</span>
+      <h2>10,000 ideas. Find the one that's yours.</h2>
+      <p>Filter by industry, budget, and business model — a live sample of what's inside.</p>
+    </div>
+    <div class="filters reveal">
+      <select class="filter-select" id="filterIndustry">
+        <option value="all">Industry: All</option>
+      </select>
+      <select class="filter-select" id="filterInvestment">
+        <option value="all">Investment: All</option>
+        <option value="Bootstrap">Bootstrap / &lt;$10K</option>
+        <option value="SME">SME / $10K–$100K</option>
+        <option value="VC">VC / $100K+</option>
+      </select>
+      <select class="filter-select" id="filterType">
+        <option value="all">Type: All</option>
+        <option value="Product">Product</option>
+        <option value="Service">Service</option>
+        <option value="SaaS">SaaS</option>
+        <option value="Manufacturing">Manufacturing</option>
+        <option value="Franchise">Franchise</option>
+      </select>
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+    <div class="idea-grid" id="ideaGrid"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Roadmap</span>
+      <h2>From Idea to IPO — we cover every step.</h2>
+      <p>Eight stages, in order. Hover or tap any stage for what's included.</p>
+    </div>
+    <div class="journey-track reveal" id="journeyTrack"></div>
+  </div>
+</section>
+
+<!-- MANUFACTURING -->
+<section class="mfg" id="mfg">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Manufacturing Hub</span>
+      <h2>Connect with manufacturers worldwide.</h2>
+      <p>From first prototype to full production runs, wherever your idea needs to be made.</p>
+    </div>
+    <div class="mfg-grid reveal-stagger" id="mfgGrid"></div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section class="funding" id="funding">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Funding Ecosystem</span>
+      <h2>200+ ways to fund your idea.</h2>
+      <p>Bootstrap it, raise it, or borrow it — every route, laid out plainly.</p>
+    </div>
+    <div class="fund-cols reveal-stagger" id="fundCols"></div>
+    <div class="calculator reveal">
+      <div class="calc-form">
+        <span class="eyebrow" style="margin-bottom:24px; display:inline-flex;">Funding Calculator</span>
+        <div>
+          <label for="calcType">Business Type</label>
+          <select id="calcType">
+            <option>Product</option>
+            <option>Service</option>
+            <option>SaaS</option>
+            <option>Manufacturing</option>
+            <option>Franchise</option>
+          </select>
+          <label for="calcStage">Stage</label>
+          <select id="calcStage">
+            <option>Idea</option>
+            <option>Prototype</option>
+            <option>Early Revenue</option>
+            <option>Growth</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result" id="calcResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED IDEA -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="featured-copy reveal">
+      <span class="eyebrow">This Week's Big Idea</span>
+      <h2>AI-Powered Diagnostic Kiosks for Rural India</h2>
+      <p class="lede">Self-serve health kiosks that screen for common conditions in villages without a nearby clinic — powered by low-cost sensors and an on-device diagnostic model.</p>
+      <div class="featured-meta">
+        <div class="fm-item"><div class="fm-label">The Opportunity</div><div class="fm-value">600M+ underserved rural patients</div></div>
+        <div class="fm-item"><div class="fm-label">Target Market</div><div class="fm-value">Tier-3/4 towns, PHCs</div></div>
+        <div class="fm-item"><div class="fm-label">Est. Investment</div><div class="fm-value">$45,000 – $80,000</div></div>
+        <div class="fm-item"><div class="fm-label">Manufacturing Path</div><div class="fm-value">Electronics assembly, domestic</div></div>
+        <div class="fm-item"><div class="fm-label">Funding Options</div><div class="fm-value">Health-tech grants, angel, CSR</div></div>
+        <div class="fm-item"><div class="fm-label">Expected ROI</div><div class="fm-value">3.2x over 4 years</div></div>
+      </div>
+      <div class="risk-meter">
+        <div class="fm-label">Risk Score</div>
+        <div class="risk-bar"><div class="risk-fill" id="riskFill"></div></div>
+      </div>
+    </div>
+    <div class="featured-visual">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" stroke="#E8A33D" stroke-width="1" opacity="0.3"/>
+        <circle cx="100" cy="100" r="60" stroke="#E8A33D" stroke-width="1" opacity="0.5"/>
+        <rect x="70" y="60" width="60" height="90" rx="6" stroke="#FFC469" stroke-width="2"/>
+        <circle cx="100" cy="80" r="8" stroke="#FFC469" stroke-width="2"/>
+        <line x1="82" y1="120" x2="118" y2="120" stroke="#FFC469" stroke-width="2"/>
+        <line x1="82" y1="132" x2="118" y2="132" stroke="#FFC469" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- VERTICALS -->
+<section class="verticals" id="verticals">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Industry Verticals</span>
+      <h2>Pick a world. We already know it.</h2>
+      <p>Every vertical comes pre-loaded with ideas, benchmarks, and trend signals.</p>
+    </div>
+    <div class="vert-grid reveal-stagger" id="vertGrid"></div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center; margin:0 auto 60px;">
+      <span class="eyebrow">Success Stories</span>
+      <h2>Founders who started where you are.</h2>
+    </div>
+    <div class="stories-slider reveal">
+      <div class="story-track" id="storyTrack"></div>
+      <div class="story-dots" id="storyDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter reveal" id="newsletter">
+  <div class="container">
+    <h2>Get 1 new business idea every day — free.</h2>
+    <p>Join 15,000+ founders. No spam. Unsubscribe anytime.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="you@email.com" required id="newsEmail">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-success" id="newsSuccess">✓ You're in. First idea lands tomorrow.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">10000<span>Ideas</span></a>
+        <p>The end-to-end ecosystem for building something real — from first spark to funded company.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#explorer">Explore Ideas</a>
+        <a href="#mfg">Manufacturing</a>
+        <a href="#funding">Funding</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Twitter/X">X</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 10000 Ideas. All rights reserved.</span>
+      <span>Built for founders, by founders.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<button class="fab" id="fabBtn" aria-label="Open Idea Roulette">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#0A0D13" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2" fill="#0A0D13"/></svg>
+</button>
+<span class="fab-label">🎲 Idea Roulette</span>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <span class="eyebrow" id="modalTag">Industry</span>
+    <h3 id="modalTitle">Idea Name</h3>
+    <div class="modal-row"><span>Investment</span><span id="modalInvestment">—</span></div>
+    <div class="modal-row"><span>Difficulty</span><span id="modalDifficulty">—</span></div>
+    <p class="pitch" id="modalPitch">—</p>
+    <a href="#explorer" class="btn btn-primary" id="modalCta">Explore This Idea →</a>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const ideas = [
+  { name:"AI-Powered Crop Disease Detector", industry:"AgriTech", investment:"Bootstrap", investRange:"$4K – $9K", difficulty:"medium", type:"SaaS", desc:"Snap a photo, get an instant diagnosis and treatment plan for crop diseases." },
+  { name:"Bamboo Packaging Startup", industry:"Green Energy", investment:"SME", investRange:"$18K – $40K", difficulty:"medium", type:"Manufacturing", desc:"Biodegradable packaging for D2C brands ditching single-use plastic." },
+  { name:"Hyperlocal Dark Kitchen Network", industry:"Food", investment:"SME", investRange:"$25K – $60K", difficulty:"hard", type:"Franchise", desc:"Delivery-only kitchens sharing infrastructure across five cloud brands." },
+  { name:"Solar Lantern Subscription for Rural India", industry:"Green Energy", investment:"Bootstrap", investRange:"$3K – $8K", difficulty:"easy", type:"Product", desc:"Pay-as-you-glow solar lighting for homes off the grid." },
+  { name:"3D-Printed Prosthetics Lab", industry:"HealthTech", investment:"VC", investRange:"$120K – $300K", difficulty:"hard", type:"Manufacturing", desc:"Custom-fit, low-cost prosthetic limbs printed on demand." },
+  { name:"EdTech for Tier-3 Cities", industry:"EdTech", investment:"SME", investRange:"$15K – $50K", difficulty:"medium", type:"SaaS", desc:"Vernacular-language exam prep for students outside the metro bubble." },
+  { name:"Modular Micro-Apartment Kits", industry:"Construction", investment:"VC", investRange:"$150K – $400K", difficulty:"hard", type:"Manufacturing", desc:"Flat-pack housing units assembled on-site in under 72 hours." },
+  { name:"Upcycled Denim Streetwear Label", industry:"Fashion", investment:"Bootstrap", investRange:"$5K – $12K", difficulty:"easy", type:"Product", desc:"Limited-run jackets stitched from reclaimed factory denim scraps." },
+  { name:"Fleet Telematics for E-Rickshaws", industry:"Mobility", investment:"SME", investRange:"$20K – $55K", difficulty:"medium", type:"SaaS", desc:"Battery health, route, and earnings tracking for e-rickshaw fleets." },
+  { name:"AI Voice Assistant for Kirana Stores", industry:"AI & Automation", investment:"SME", investRange:"$22K – $48K", difficulty:"medium", type:"SaaS", desc:"Voice-based billing and inventory for neighborhood stores." },
+  { name:"Cold-Chain-as-a-Service for Dairy", industry:"AgriTech", investment:"VC", investRange:"$200K – $500K", difficulty:"hard", type:"Manufacturing", desc:"Shared refrigerated logistics for small dairy producers." },
+  { name:"D2C Fermented Foods Brand", industry:"Food", investment:"Bootstrap", investRange:"$6K – $15K", difficulty:"easy", type:"Product", desc:"Small-batch kombucha and kimchi sold direct through Instagram." },
+];
+
+const industries = [...new Set(ideas.map(i => i.industry))];
+
+const journeyStages = [
+  { title:"Ideation", icon:"💡", detail:"Idea validation frameworks, trend scans, and 10,000+ curated starting points." },
+  { title:"Validation", icon:"🔍", detail:"Customer interviews, landing-page tests, and demand signal tracking." },
+  { title:"Business Plan", icon:"📋", detail:"AI-drafted plans, market sizing, and financial projections." },
+  { title:"Manufacturing", icon:"🏭", detail:"Matched to vetted domestic and overseas production partners." },
+  { title:"Legal & IP", icon:"⚖️", detail:"Entity setup, trademarks, patents, and contract templates." },
+  { title:"Seed Funding", icon:"💰", detail:"Grants, angel intros, and pitch deck review before you raise." },
+  { title:"Launch", icon:"🚀", detail:"Go-to-market playbooks and first-100-customers checklists." },
+  { title:"Scale & Exit", icon:"📈", detail:"Growth financing, M&A readiness, and exit-path planning." },
+];
+
+const mfgCategories = [
+  { icon:"🏗️", title:"Domestic Manufacturing", desc:"Vetted local factories for fast-turnaround production runs." },
+  { icon:"🚢", title:"Import & OEM", desc:"White-label and OEM sourcing partners across Asia." },
+  { icon:"🖨️", title:"3D Printing & Prototyping", desc:"Rapid prototyping shops for pre-production iterations." },
+  { icon:"🍽️", title:"Food & Beverage Production", desc:"Co-packers and licensed kitchens for F&B brands." },
+  { icon:"🧵", title:"Textile & Apparel", desc:"Cut-and-sew units for fashion and streetwear labels." },
+  { icon:"🔌", title:"Electronics Assembly", desc:"PCB assembly and hardware contract manufacturers." },
+];
+
+const fundingCols = [
+  { title:"Bootstrapping & Grants", items:["Startup India Seed Fund","SIDBI MSME loans","MUDRA Yojana","State-level startup grants","Founder savings & friends/family"] },
+  { title:"Angel & VC Funding", items:["Angel investor networks","Pre-seed & seed funds","Pitch deck review service","Investor database access","Term sheet negotiation guides"] },
+  { title:"Alternative Funding", items:["Reward-based crowdfunding","Revenue-based financing","Strategic corporate partnerships","Accelerator & incubator cohorts","Equipment leasing programs"] },
+];
+
+const verticals = [
+  { emoji:"🌾", title:"AgriTech", count:842, avg:"$18K", trend:"Trending" },
+  { emoji:"🏥", title:"HealthTech", count:1204, avg:"$65K", trend:"Hot" },
+  { emoji:"⚡", title:"Clean Energy", count:967, avg:"$40K", trend:"Trending" },
+  { emoji:"🎓", title:"EdTech", count:730, avg:"$22K", trend:null },
+  { emoji:"🛒", title:"D2C Brands", count:1450, avg:"$12K", trend:"Hot" },
+  { emoji:"🤖", title:"AI & Automation", count:1120, avg:"$35K", trend:"Hot" },
+  { emoji:"🏗️", title:"Construction", count:410, avg:"$95K", trend:null },
+  { emoji:"👗", title:"Fashion & Apparel", count:880, avg:"$9K", trend:null },
+  { emoji:"🍕", title:"Food & Beverage", count:1310, avg:"$14K", trend:"Trending" },
+  { emoji:"🚗", title:"Mobility", count:390, avg:"$60K", trend:null },
+  { emoji:"💻", title:"SaaS", count:1590, avg:"$20K", trend:"Hot" },
+  { emoji:"🌏", title:"Import-Export", count:520, avg:"$28K", trend:null },
+];
+
+const stories = [
+  { initials:"RM", name:"Riya Mehta", role:"Founder, Verdant Foods", quote:"I found the dark-kitchen idea here on a Tuesday. Six months later we had two locations and a term sheet." },
+  { initials:"AK", name:"Arjun Kapoor", role:"Founder, GridSense", quote:"The manufacturing matches saved us four months of cold emails to factories that never replied." },
+  { initials:"SN", name:"Sana Nair", role:"Founder, Lumen Learning", quote:"The funding calculator pointed us at a state grant we didn't even know existed. That was our runway." },
+];
+
+/* ===================== NAV SCROLL STATE ===================== */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive:true });
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const sectionIds = ['explorer','journey','mfg','funding','verticals','stories'];
+const sectionEls = sectionIds.map(id => document.getElementById(id));
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+    if (!link) return;
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sectionEls.forEach(el => el && navObserver.observe(el));
+
+/* ===================== SCROLL REVEAL ===================== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObserver.observe(el));
+
+/* ===================== HERO COUNTER ===================== */
+function animateCount(el, target, suffix, duration=1800){
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.floor(eased * target);
+    el.textContent = value.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+animateCount(document.getElementById('heroCounter'), 10000, '');
+
+/* ===================== STATS COUNTER ===================== */
+const statEls = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      animateCount(el, parseInt(el.dataset.target,10), el.dataset.suffix || '', 1600);
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+statEls.forEach(el => statObserver.observe(el));
+
+/* ===================== TICKER ===================== */
+const tickerRow = document.getElementById('tickerRow');
+const tickerItems = [...verticals.map(v => v.title), ...verticals.map(v => v.title)];
+tickerRow.innerHTML = tickerItems.map(t => `<span>${t}</span>`).join('');
+
+/* ===================== HOW IT WORKS SVG CONNECTOR ===================== */
+// (kept simple/CSS-based per layout; omitted heavy SVG to keep performance snappy)
+
+/* ===================== IDEA EXPLORER ===================== */
+const industrySelect = document.getElementById('filterIndustry');
+industries.forEach(ind => {
+  const opt = document.createElement('option');
+  opt.value = ind; opt.textContent = ind;
+  industrySelect.appendChild(opt);
+});
+
+const ideaGrid = document.getElementById('ideaGrid');
+const filterCount = document.getElementById('filterCount');
+
+function difficultyLabel(d){ return d.charAt(0).toUpperCase() + d.slice(1); }
+
+function renderIdeas(){
+  const ind = document.getElementById('filterIndustry').value;
+  const invest = document.getElementById('filterInvestment').value;
+  const type = document.getElementById('filterType').value;
+
+  const filtered = ideas.filter(i =>
+    (ind === 'all' || i.industry === ind) &&
+    (invest === 'all' || i.investment === invest) &&
+    (type === 'all' || i.type === type)
+  );
+
+  ideaGrid.innerHTML = '';
+  filterCount.textContent = `${filtered.length} idea${filtered.length !== 1 ? 's' : ''}`;
+
+  if (filtered.length === 0) {
+    ideaGrid.innerHTML = `<div class="no-results">No ideas match those filters — try widening your search.</div>`;
+    return;
+  }
+
+  filtered.forEach((idea, i) => {
+    const card = document.createElement('div');
+    card.className = 'idea-card entering';
+    card.innerHTML = `
+      <div class="idea-top">
+        <span class="idea-tag">${idea.industry}</span>
+        <span class="difficulty ${idea.difficulty}">${difficultyLabel(idea.difficulty)}</span>
+      </div>
+      <h3>${idea.name}</h3>
+      <p class="desc">${idea.desc}</p>
+      <div class="idea-invest">${idea.investRange}</div>
+      <a href="#featured" class="idea-explore">Explore →</a>
+    `;
+    ideaGrid.appendChild(card);
+    requestAnimationFrame(() => setTimeout(() => card.classList.remove('entering'), i * 40));
+  });
+}
+['filterIndustry','filterInvestment','filterType'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderIdeas);
+});
+renderIdeas();
+
+/* ===================== JOURNEY ===================== */
+const journeyTrack = document.getElementById('journeyTrack');
+journeyTrack.innerHTML = journeyStages.map((s,i) => `
+  <div class="journey-stage" tabindex="0" data-index="${i}">
+    <div class="icon">${s.icon}</div>
+    <h4>${s.title}</h4>
+    <div class="stage-detail">${s.detail}</div>
+  </div>
+`).join('');
+document.querySelectorAll('.journey-stage').forEach(stage => {
+  stage.addEventListener('click', () => stage.classList.toggle('open'));
+  stage.addEventListener('keypress', (e) => { if (e.key === 'Enter') stage.classList.toggle('open'); });
+});
+
+/* ===================== MANUFACTURING ===================== */
+document.getElementById('mfgGrid').innerHTML = mfgCategories.map(c => `
+  <div class="mfg-card">
+    <div class="icon">${c.icon}</div>
+    <h3>${c.title}</h3>
+    <p>${c.desc}</p>
+    <a href="#funding" class="link">Find Partners →</a>
+  </div>
+`).join('');
+
+/* ===================== FUNDING COLUMNS ===================== */
+document.getElementById('fundCols').innerHTML = fundingCols.map(col => `
+  <div class="fund-col">
+    <h3>${col.title}</h3>
+    <ul>${col.items.map(i => `<li>${i}</li>`).join('')}</ul>
+  </div>
+`).join('');
+
+/* ===================== FUNDING CALCULATOR ===================== */
+const calcRoutes = {
+  "Idea": {
+    "Product": [["Personal savings", "Fastest"], ["Startup India Seed Fund", "2–4 months"], ["Friends & family", "Fastest"]],
+    "Service": [["Bootstrapping", "Fastest"], ["Local MSME grant", "1–3 months"]],
+    "SaaS": [["Bootstrapping", "Fastest"], ["Accelerator cohort", "3–6 months"]],
+    "Manufacturing": [["SIDBI MSME loan", "2–5 months"], ["State manufacturing grant", "3–6 months"]],
+    "Franchise": [["Franchise financing", "1–3 months"], ["MUDRA Yojana", "2–4 months"]],
+  },
+  "Prototype": {
+    "Product": [["Angel investors", "2–4 months"], ["Crowdfunding", "1–2 months"]],
+    "Service": [["Revenue-based financing", "1–2 months"], ["Angel network", "2–4 months"]],
+    "SaaS": [["Pre-seed VC", "2–5 months"], ["Accelerator cohort", "3–6 months"]],
+    "Manufacturing": [["Equipment leasing", "1–2 months"], ["SIDBI loan", "2–5 months"]],
+    "Franchise": [["Franchise financing", "1–3 months"], ["SME loan", "2–4 months"]],
+  },
+  "Early Revenue": {
+    "Product": [["Seed VC", "2–5 months"], ["Revenue-based financing", "1–2 months"]],
+    "Service": [["Revenue-based financing", "1–2 months"], ["Bank credit line", "1–3 months"]],
+    "SaaS": [["Seed VC", "2–5 months"], ["Venture debt", "2–4 months"]],
+    "Manufacturing": [["Working capital loan", "1–3 months"], ["Strategic partnership", "3–6 months"]],
+    "Franchise": [["Bank credit line", "1–3 months"], ["Franchisor financing", "1–2 months"]],
+  },
+  "Growth": {
+    "Product": [["Series A VC", "3–6 months"], ["Strategic partnership", "3–6 months"]],
+    "Service": [["Growth equity", "3–6 months"], ["Bank expansion loan", "2–4 months"]],
+    "SaaS": [["Series A VC", "3–6 months"], ["Venture debt", "2–4 months"]],
+    "Manufacturing": [["Series A / PE", "4–8 months"], ["Export credit", "2–4 months"]],
+    "Franchise": [["Multi-unit financing", "2–4 months"], ["PE growth capital", "4–8 months"]],
+  },
+};
+
+function renderCalc(){
+  const type = document.getElementById('calcType').value;
+  const stage = document.getElementById('calcStage').value;
+  const routes = calcRoutes[stage][type];
+  document.getElementById('calcResult').innerHTML = `
+    <span class="eyebrow">Recommended Routes</span>
+    <h4>${type} · ${stage}</h4>
+    ${routes.map(r => `<div class="calc-route"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+  `;
+}
+document.getElementById('calcType').addEventListener('change', renderCalc);
+document.getElementById('calcStage').addEventListener('change', renderCalc);
+renderCalc();
+
+/* ===================== FEATURED RISK METER ===================== */
+const riskObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.getElementById('riskFill').style.width = '42%';
+      riskObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+riskObserver.observe(document.getElementById('featured'));
+
+/* ===================== VERTICALS ===================== */
+document.getElementById('vertGrid').innerHTML = verticals.map(v => `
+  <div class="vert-tile" tabindex="0">
+    <div class="emoji">${v.emoji}</div>
+    <h4>${v.title}</h4>
+    <div class="vert-hover">
+      <div class="vh-num">${v.count.toLocaleString()}</div>
+      <div class="vh-label">ideas listed · avg ${v.avg}</div>
+      ${v.trend ? `<div class="trending">↑ ${v.trend}</div>` : ''}
+    </div>
+  </div>
+`).join('');
+
+/* ===================== TESTIMONIAL SLIDER ===================== */
+const storyTrack = document.getElementById('storyTrack');
+const storyDots = document.getElementById('storyDots');
+storyTrack.innerHTML = stories.map(s => `
+  <div class="story-card">
+    <div class="story-avatar">${s.initials}</div>
+    <p class="story-quote">"${s.quote}"</p>
+    <div class="story-name">${s.name}</div>
+    <div class="story-role">${s.role}</div>
+  </div>
+`).join('');
+storyDots.innerHTML = stories.map((_,i) => `<div class="story-dot ${i===0?'active':''}" data-index="${i}"></div>`).join('');
+
+let storyIndex = 0;
+function goToStory(i){
+  storyIndex = i;
+  storyTrack.style.transform = `translateX(-${i * 100}%)`;
+  document.querySelectorAll('.story-dot').forEach((d,di) => d.classList.toggle('active', di === i));
+}
+document.querySelectorAll('.story-dot').forEach(dot => {
+  dot.addEventListener('click', () => goToStory(parseInt(dot.dataset.index,10)));
+});
+let storyTimer = setInterval(() => goToStory((storyIndex + 1) % stories.length), 5000);
+document.querySelector('.stories-slider').addEventListener('mouseenter', () => clearInterval(storyTimer));
+document.querySelector('.stories-slider').addEventListener('mouseleave', () => {
+  storyTimer = setInterval(() => goToStory((storyIndex + 1) % stories.length), 5000);
+});
+
+/* ===================== NEWSLETTER ===================== */
+document.getElementById('newsForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('newsSuccess').classList.add('show');
+  document.getElementById('newsForm').reset();
+});
+
+/* ===================== IDEA ROULETTE FAB ===================== */
+const fabBtn = document.getElementById('fabBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+
+function openRoulette(){
+  const idea = ideas[Math.floor(Math.random() * ideas.length)];
+  document.getElementById('modalTag').textContent = idea.industry;
+  document.getElementById('modalTitle').textContent = idea.name;
+  document.getElementById('modalInvestment').textContent = `${idea.investRange} (${idea.investment})`;
+  document.getElementById('modalDifficulty').textContent = difficultyLabel(idea.difficulty);
+  document.getElementById('modalPitch').textContent = idea.desc;
+  modalOverlay.classList.add('open');
+}
+function closeRoulette(){ modalOverlay.classList.remove('open'); }
+
+fabBtn.addEventListener('click', openRoulette);
+modalClose.addEventListener('click', closeRoulette);
+modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeRoulette(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRoulette(); });
+document.getElementById('modalCta').addEventListener('click', closeRoulette);
+</script>
+</body>
+</html>
